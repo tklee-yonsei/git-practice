@@ -9,3 +9,11 @@ if __name__ == "__main__":
     H = simulate_channel()
     print(f"Channel matrix shape: {H.shape}")
     print(f"Channel norm: {np.linalg.norm(H):.4f}")
+
+def calculate_capacity(H, snr_db=10):
+    """채널 용량 계산"""
+    snr = 10 ** (snr_db / 10)
+    n_tx = H.shape[1]
+    identity = np.eye(H.shape[0])
+    capacity = np.log2(np.linalg.det(identity + (snr / n_tx) * H @ H.conj().T).real)
+    return capacity
